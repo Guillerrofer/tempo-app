@@ -48,12 +48,25 @@ body.timer-fullscreen #timerView>.timer-face.retro .timer-ring{width:min(96vw,ca
 body.timer-fullscreen .flip-clock{gap:2.5vw}
 /* Botón para salir, arriba a la derecha */
 body.timer-fullscreen #fullscreenBtn{position:fixed;z-index:20;top:calc(env(safe-area-inset-top) + 12px);right:14px;width:46px;height:46px;border-radius:50%;font:400 30px/1 system-ui;opacity:.78;background:#111;color:#fff;border:1px solid #555}
-/* Pantalla completa sin distracciones: solo el reloj, la × y un botón de pausar/reanudar abajo en el centro.
+/* Pantalla completa sin distracciones: solo el reloj, la × arriba a la derecha y un botón circular
+   de iniciar/pausar/reanudar abajo a la derecha (mismo estilo que la ×).
    El estado y la fila de botones quedan ocultos por la regla #timerView>* de arriba. */
 .fs-toggle{display:none}
-body.timer-fullscreen #timerView>.fs-toggle{display:block;position:fixed;z-index:15;left:50%;bottom:calc(env(safe-area-inset-bottom) + 14px);transform:translateX(-50%);min-width:150px;height:44px;margin:0;padding:0 24px;border-radius:22px;background:#151515;color:#ddd;border:1px solid #3a3a3a;font:800 13px Manrope;opacity:.8}
+body.timer-fullscreen #timerView>.fs-toggle{display:grid;place-items:center;position:fixed;z-index:15;right:14px;bottom:calc(env(safe-area-inset-bottom) + 12px);width:46px;height:46px;margin:0;padding:0;border-radius:50%;background:#111;color:#fff;border:1px solid #555;font:400 18px/1 system-ui;opacity:.78;cursor:pointer}
 body.timer-fullscreen #timerView>.fs-toggle:hover,body.timer-fullscreen #timerView>.fs-toggle:focus-visible{opacity:1}
-@media(orientation:landscape){body.timer-fullscreen{--fs-top:calc(env(safe-area-inset-top) + 40px)}}
+/* Horizontal: las tarjetas ocupan toda la pantalla salvo una franja a la derecha para los dos botones circulares.
+   Las tarjetas dejan de ser cuadradas y el número se ajusta a su ancho y alto (container-type:size). */
+@media(orientation:landscape){
+body.timer-fullscreen{--fs-top:calc(env(safe-area-inset-top) + 8px);--fs-bottom:calc(env(safe-area-inset-bottom) + 8px)}
+body.timer-fullscreen #timerView>.timer-face.retro{padding:var(--fs-top) calc(env(safe-area-inset-right) + 72px) var(--fs-bottom) calc(env(safe-area-inset-left) + 8px)}
+body.timer-fullscreen #timerView>.timer-face.retro .timer-ring{width:100%;height:var(--fs-h)}
+body.timer-fullscreen .timer-face.retro .timer-digits,body.timer-fullscreen .flip-clock{height:100%}
+body.timer-fullscreen .flip-clock{gap:1.5vw}
+body.timer-fullscreen .flip-card{aspect-ratio:auto;height:100%;container-type:size}
+body.timer-fullscreen .flip-num{font-size:min(90cqw,95cqh)}
+body.timer-fullscreen .flip-label,body.timer-fullscreen .flip-seconds{font-size:min(10cqw,11cqh)}
+body.timer-fullscreen .overtime-badge{position:fixed;z-index:16;top:calc(env(safe-area-inset-top) + 14px);left:50%;transform:translateX(-50%);margin:0;padding:4px 10px;border-radius:8px;background:#000}
+}
 /* Vertical: horas encima de minutos, para que cada tarjeta use todo el ancho */
 @media(orientation:portrait){body.timer-fullscreen #timerView>.timer-face.retro .timer-ring{width:min(92vw,calc((var(--fs-h) - 3vw)/2))}body.timer-fullscreen .flip-clock{grid-template-columns:1fr;gap:3vw}}
 /* ===== Temporizador: configuración, tiempo extra y alarma ===== */
