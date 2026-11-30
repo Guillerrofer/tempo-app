@@ -96,3 +96,23 @@ body.timer-fullscreen #timerView>#muteBtn:not([hidden]){display:block;position:f
 .switch-row{display:flex;justify-content:space-between;align-items:center;gap:12px;font:600 14px Manrope;cursor:pointer}
 .switch-row input{width:22px;height:22px;accent-color:var(--accent);cursor:pointer}
 select.control:disabled{opacity:.5}
+/* ===== Ajustes: grupos desplegables estilo One UI ===== */
+.set-list{display:flex;flex-direction:column;gap:12px}
+.set-group{background:var(--surface);border-radius:26px;overflow:hidden}
+.set-head{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;padding:16px 18px;cursor:pointer;list-style:none;-webkit-tap-highlight-color:transparent}
+.set-head::-webkit-details-marker{display:none}
+.set-head:active{background:var(--surface2)}
+.set-icon{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--ic);color:#fff;font:700 17px/1 system-ui}
+.set-titles{display:flex;flex-direction:column;gap:3px;min-width:0}
+.set-title{font:700 15px Manrope;color:var(--text)}
+.set-sub{font:500 12px/1.45 Manrope;color:var(--muted)}
+.set-chevron{color:var(--muted);font:400 24px/1 system-ui;transition:transform .2s}
+.set-group[open]>.set-head .set-chevron{transform:rotate(90deg)}
+.set-body{padding:16px 18px 18px;border-top:1px solid var(--line)}
+.switch-text{display:flex;flex-direction:column;gap:3px;min-width:0}
+.switch-row input[role=switch]{appearance:none;-webkit-appearance:none;flex:none;position:relative;width:46px;height:26px;margin:0;border-radius:13px;background:#3a4150;transition:background .2s}
+.switch-row input[role=switch]::before{content:'';position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s}
+.switch-row input[role=switch]:checked{background:var(--accent)}
+.switch-row input[role=switch]:checked::before{transform:translateX(20px)}
+.switch-row input[role=switch]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.set-chevron,.switch-row input[role=switch],.switch-row input[role=switch]::before{transition:none}}

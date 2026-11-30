@@ -68,42 +68,54 @@
       </section>
 
       <section id="settingsView" class="view">
-        <div class="section-head"><div><p class="eyebrow">PERSONALIZACIÓN</p><h2>Configuración</h2></div></div>
-        <div class="panel stack">
-          <h3>Etiquetas</h3>
-          <div id="tagsList" class="stack"></div>
-          <div class="inline-form"><input id="newTagName" class="control" placeholder="Nueva etiqueta"><input id="newTagColor" type="color" value="#8b7cf6"><button id="addTagBtn" class="small-btn">Añadir</button></div>
-        </div>
-        <div class="panel stack" id="timerPrefsPanel">
-          <h3>Cronómetro y temporizador</h3>
-          <label class="switch-row" for="autoFullscreen"><span>Pantalla completa al iniciar</span><input id="autoFullscreen" type="checkbox" role="switch"></label>
-          <p class="muted">Al empezar una sesión nueva, el reloj se abre a pantalla completa.</p>
-        </div>
-        <div class="panel stack" id="notifyPanel">
-          <h3>Avisos en segundo plano</h3>
-          <p class="muted">Si sales de la app con el cronómetro o el temporizador en marcha, te pregunta si sigues ahí y después te recuerda que sigue activo mientras no vuelvas. Desde el aviso puedes pausarlo.</p>
-          <label class="switch-row" for="notifyEnabled"><span>Activar avisos</span><input id="notifyEnabled" type="checkbox" role="switch"></label>
-          <div><label class="field-label" for="notifyInterval">Recordar cada</label><select id="notifyInterval" class="control"></select></div>
-          <p id="notifyStatus" class="muted" aria-live="polite"></p>
-          <p class="muted">En el móvil, el sistema puede retrasar los avisos si la app lleva mucho tiempo en segundo plano.</p>
-          <div class="button-row"><button id="notifyTest" class="secondary-btn" type="button">Probar aviso</button></div>
-        </div>
-        <div class="panel stack" id="syncPanel">
-          <h3>Sincronización entre dispositivos</h3>
-          <div id="syncOff" class="stack">
-            <p class="muted">Escribe la misma frase o código en todos tus dispositivos para compartir etiquetas, registros y metas. Se cifran en el dispositivo con la frase antes de subirse. Si ya hay datos con esa frase, se combinan con los de este dispositivo. Guarda la frase: si la pierdes no se puede recuperar, y quien la tenga puede ver y cambiar tus datos.</p>
-            <input id="syncPhrase" class="control" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="Frase o código de sincronización" placeholder="Frase o código (mín. 12 caracteres)">
-            <div class="button-row"><button id="syncGenerate" class="secondary-btn">Generar código</button><button id="syncLink" class="primary-btn">Activar</button></div>
+        <div class="section-head"><div><p class="eyebrow">PERSONALIZACIÓN</p><h2>Ajustes</h2></div></div>
+        <div class="set-list">
+        <details class="set-group" id="setGeneral">
+          <summary class="set-head"><span class="set-icon" style="--ic:#5b8def" aria-hidden="true">⚙</span><span class="set-titles"><span class="set-title">General</span><span class="set-sub">Pantalla completa · Formato del reloj</span></span><span class="set-chevron" aria-hidden="true">›</span></summary>
+          <div class="set-body stack">
+            <label class="switch-row" for="autoFullscreen"><span class="switch-text"><span>Pantalla completa al iniciar</span><span class="set-sub">Al empezar una sesión nueva, el reloj se abre a pantalla completa.</span></span><input id="autoFullscreen" type="checkbox" role="switch"></label>
+            <label class="switch-row" for="alwaysHM"><span class="switch-text"><span>Siempre HH:MM.s</span><span class="set-sub">Muestra siempre horas y minutos, con los segundos pequeños. Desactivado, por debajo de una hora se ven minutos y segundos.</span></span><input id="alwaysHM" type="checkbox" role="switch"></label>
           </div>
-          <div id="syncOn" class="stack" hidden>
-            <p id="syncStatus" class="muted" aria-live="polite"></p>
-            <div class="button-row"><button id="syncNow" class="secondary-btn">Sincronizar ahora</button><button id="syncUnlink" class="secondary-btn">Desactivar aquí</button></div>
+        </details>
+        <details class="set-group" id="setTags">
+          <summary class="set-head"><span class="set-icon" style="--ic:#a77bf3" aria-hidden="true">◆</span><span class="set-titles"><span class="set-title">Etiquetas</span><span class="set-sub">Crear, renombrar y colorear</span></span><span class="set-chevron" aria-hidden="true">›</span></summary>
+          <div class="set-body stack">
+            <div id="tagsList" class="stack"></div>
+            <div class="inline-form"><input id="newTagName" class="control" placeholder="Nueva etiqueta"><input id="newTagColor" type="color" value="#8b7cf6"><button id="addTagBtn" class="small-btn">Añadir</button></div>
           </div>
-        </div>
-        <div class="panel stack">
-          <h3>Datos y copias de seguridad</h3>
-          <p class="muted">Tus registros se guardan localmente en este dispositivo.</p>
-          <div class="button-row"><button id="exportBtn" class="secondary-btn">Exportar JSON</button><label class="secondary-btn file-label">Importar JSON<input id="importFile" type="file" accept="application/json"></label></div>
+        </details>
+        <details class="set-group" id="notifyPanel">
+          <summary class="set-head"><span class="set-icon" style="--ic:#f0a45b" aria-hidden="true">🔔</span><span class="set-titles"><span class="set-title">Avisos en segundo plano</span><span class="set-sub">Recordatorios con la sesión en marcha</span></span><span class="set-chevron" aria-hidden="true">›</span></summary>
+          <div class="set-body stack">
+            <p class="muted">Si sales de la app con el cronómetro o el temporizador en marcha, te pregunta si sigues ahí y después te recuerda que sigue activo mientras no vuelvas. Desde el aviso puedes pausarlo.</p>
+            <label class="switch-row" for="notifyEnabled"><span class="switch-text"><span>Activar avisos</span></span><input id="notifyEnabled" type="checkbox" role="switch"></label>
+            <div><label class="field-label" for="notifyInterval">Recordar cada</label><select id="notifyInterval" class="control"></select></div>
+            <p id="notifyStatus" class="muted" aria-live="polite"></p>
+            <p class="muted">En el móvil, el sistema puede retrasar los avisos si la app lleva mucho tiempo en segundo plano.</p>
+            <div class="button-row"><button id="notifyTest" class="secondary-btn" type="button">Probar aviso</button></div>
+          </div>
+        </details>
+        <details class="set-group" id="syncPanel">
+          <summary class="set-head"><span class="set-icon" style="--ic:#3fb9a8" aria-hidden="true">⇅</span><span class="set-titles"><span class="set-title">Sincronización</span><span class="set-sub">Compartir datos entre dispositivos</span></span><span class="set-chevron" aria-hidden="true">›</span></summary>
+          <div class="set-body stack">
+            <div id="syncOff" class="stack">
+              <p class="muted">Escribe la misma frase o código en todos tus dispositivos para compartir etiquetas, registros y metas. Se cifran en el dispositivo con la frase antes de subirse. Si ya hay datos con esa frase, se combinan con los de este dispositivo. Guarda la frase: si la pierdes no se puede recuperar, y quien la tenga puede ver y cambiar tus datos.</p>
+              <input id="syncPhrase" class="control" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="Frase o código de sincronización" placeholder="Frase o código (mín. 12 caracteres)">
+              <div class="button-row"><button id="syncGenerate" class="secondary-btn">Generar código</button><button id="syncLink" class="primary-btn">Activar</button></div>
+            </div>
+            <div id="syncOn" class="stack" hidden>
+              <p id="syncStatus" class="muted" aria-live="polite"></p>
+              <div class="button-row"><button id="syncNow" class="secondary-btn">Sincronizar ahora</button><button id="syncUnlink" class="secondary-btn">Desactivar aquí</button></div>
+            </div>
+          </div>
+        </details>
+        <details class="set-group" id="setBackup">
+          <summary class="set-head"><span class="set-icon" style="--ic:#e2687a" aria-hidden="true">⛁</span><span class="set-titles"><span class="set-title">Copias de seguridad</span><span class="set-sub">Exportar e importar JSON</span></span><span class="set-chevron" aria-hidden="true">›</span></summary>
+          <div class="set-body stack">
+            <p class="muted">Tus registros se guardan localmente en este dispositivo.</p>
+            <div class="button-row"><button id="exportBtn" class="secondary-btn">Exportar JSON</button><label class="secondary-btn file-label">Importar JSON<input id="importFile" type="file" accept="application/json"></label></div>
+          </div>
+        </details>
         </div>
       </section>
     </main>
