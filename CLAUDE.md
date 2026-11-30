@@ -10,7 +10,7 @@ Tempo (también aparece como “Simple Clock” en la interfaz) es un cronómetr
 
 ### Funcionalidades actuales
 
-- Reloj retro flip con dos tipos de sesión: cronómetro y temporizador. El temporizador (`timer.target` en ms) cuenta hacia atrás; al llegar a cero suena una alarma (Web Audio + vibración, y notificación si la app está en segundo plano y hay permiso) con un botón «Silenciar alarma» (`#muteBtn`, `timer.muted`) que no lo detiene, y sigue contando tiempo extra. Al guardar, el registro es igual que el del cronómetro y su `duration` es el total (temporizador + extra). No se puede cambiar de tipo con una sesión activa.
+- Reloj retro flip: por debajo de 1 hora (según el valor mostrado) las tarjetas son minutos | segundos con la etiqueta «M»; desde 1 hora son horas | minutos con la etiqueta «H» y los segundos pequeños en la esquina. Dos tipos de sesión: cronómetro y temporizador. El temporizador (`timer.target` en ms) cuenta hacia atrás; al llegar a cero suena una alarma (Web Audio + vibración, y notificación si la app está en segundo plano y hay permiso) con un botón «Silenciar alarma» (`#muteBtn`, `timer.muted`) que no lo detiene, y sigue contando tiempo extra. Al guardar, el registro es igual que el del cronómetro y su `duration` es el total (temporizador + extra). No se puede cambiar de tipo con una sesión activa.
 - Inicio, pausa, reanudación, reinicio (descarta la sesión sin guardar, con confirmación) y finalización/guardado de sesiones.
 - Persistencia de la sesión activa entre recargas mediante `localStorage`.
 - La etiqueta no se elige al empezar: se elige en el diálogo de «Finalizar y guardar», con la última etiqueta usada preseleccionada.
